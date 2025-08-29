@@ -1,0 +1,126 @@
+<div class="mx-auto px-5">
+  <div class="d-flex justify-content-between align-items-center my-4">
+    <h1>Employees of Department {{ departmentId }}</h1>
+    <button class="btn btn-success" (click)="openCreateModal()">Register</button>
+  </div>
+
+  <div class="input-group mb-3">
+    <input type="search" [(ngModel)]="valueFindEmployee" (keyup.enter)="findEmployee()" class="form-control" placeholder="Search employee...">
+    <button (click)="findEmployee()" type="button" class="btn btn-primary">Search</button>
+    <button (click)="getEmployeesTable()" type="button" class="btn btn-danger">Clear Filter</button>
+  </div>
+
+  <table style="width: 100%" class="table table-bordered">
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Doc</th>
+        <th>Pic</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (employee of employeeTable$ | async; track employee) {
+      <tr>
+        <td>{{ employee.employeeName }}</td>
+        <td>{{ employee.employeeDoc.substring(0,2) }}.{{ employee.employeeDoc.substring(2,5) }}.{{ employee.employeeDoc.substring(5,8) }}-{{ employee.employeeDoc.substring(8,9) }}</td>
+        <td>
+          @if (employee.employeePic) {
+          <img [src]="employee.employeePic" alt="Employee Pic" width="50" height="50" style="object-fit: cover;">
+          } @else {
+          <span class="text-muted">No image</span>
+          }
+        </td>
+        <td class="actions">
+          <div class="d-grid gap-2" style="width: 100%">
+            <button class="btn btn-warning btn-sm" (click)="openEditModal(employee)">Edit</button>
+            <button class="btn btn-danger btn-sm" (click)="openDeleteModal(employee)">Delete</button>
+          </div>
+        </td>
+      </tr>
+      }
+    </tbody>
+  </table>
+
+  <div class="modal" tabindex="-1" [class.show]="showCreateModal" [style.display]="showCreateModal ? 'block' : 'none'">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <form (ngSubmit)="createEmployeeSubmit()">
+          <div class="modal-header">
+            <h5 class="modal-title">Register Employee</h5>
+            <button type="button" class="btn-close" (click)="closeCreateModal()" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-3">
+              <label>Name</label>
+              <input type="text" class="form-control" [(ngModel)]="createEmployee.employeeName" name="employeeName" required>
+            </div>
+            <div class="mb-3">
+              <label>Document</label>
+              <input type="text" class="form-control" [(ngModel)]="createEmployee.employeeDoc" name="employeeDoc" maxlength="9" required>
+            </div>
+            <div class="mb-3">
+              <label>Image</label>
+              <input type="file" class="form-control" (change)="onEmployeePicChange($event)">
+            </div>
+            <div class="mb-3">
+              <label>Department</label>
+              <input type="text" class="form-control" [value]="departmentId" disabled>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="submit" class="btn btn-success">Register</button>
+            <button type="button" class="btn btn-secondary" (click)="closeCreateModal()">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" tabindex="-1" [class.show]="showEditModal" [style.display]="showEditModal ? 'block' : 'none'">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <form (ngSubmit)="editEmployeeSubmit()">
+          <div class="modal-header">
+            <h5 class="modal-title">Edit Employee</h5>
+            <button type="button" class="btn-close" (click)="closeEditModal()" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-3">
+              <label>Name</label>
+              <input type="text" class="form-control" [(ngModel)]="editEmployee.employeeName" name="editEmployeeName" required>
+            </div>
+            <div class="mb-3">
+              <label>Document</label>
+              <input type="text" class="form-control" [(ngModel)]="editEmployee.employeeDoc" name="editEmployeeDoc" required>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="submit" class="btn btn-success">Save</button>
+            <button type="button" class="btn btn-secondary" (click)="closeEditModal()">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" tabindex="-1" [class.show]="showDeleteModal" [style.display]="showDeleteModal ? 'block' : 'none'">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <form (ngSubmit)="deleteEmployeeSubmit()">
+          <div class="modal-header">
+            <h5 class="modal-title">Delete Employee</h5>
+            <button type="button" class="btn-close" (click)="closeDeleteModal()" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <p>Are you sure you want to delete <strong>{{ deleteEmployeeVar?.employeeName }}</strong>?</p>
+          </div>
+          <div class="modal-footer">
+            <button type="submit" class="btn btn-danger">Delete</button>
+            <button type="button" class="btn btn-secondary" (click)="closeDeleteModal()">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

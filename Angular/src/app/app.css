@@ -1,0 +1,53 @@
+.table-responsive {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.table th, .table td {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  vertical-align: middle;
+}
+
+.table th.name, .table td.name {
+  width: 20%;
+  min-width: 120px;
+  max-width: 220px;
+}
+.table th.doc, .table td.doc {
+  width: 18%;
+  min-width: 100px;
+  max-width: 180px;
+}
+.table th.pic, .table td.pic {
+  width: 15%;
+  min-width: 80px;
+  max-width: 120px;
+}
+.table th.dept, .table td.dept {
+  width: 15%;
+  min-width: 80px;
+  max-width: 120px;
+}
+.table th.actions, .table td.actions {
+  width: 20%;
+  min-width: 120px;
+  max-width: 180px;
+}
+
+@media (max-width: 768px) {
+  .table th, .table td {
+    font-size: 0.95em;
+    padding: 0.4em;
+  }
+  .table th.name, .table td.name,
+  .table th.doc, .table td.doc,
+  .table th.pic, .table td.pic,
+  .table th.dept, .table td.dept,
+  .table th.actions, .table td.actions {
+    min-width: 80px;
+    max-width: 120px;
+    width: auto;
+  }
+}

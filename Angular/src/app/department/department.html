@@ -1,0 +1,109 @@
+<div class="mx-auto px-5">
+  <div>
+    <h1 class="my-5">All Departments</h1>
+    <div class="d-flex justify-content-end mb-3">
+      <button class="btn btn-primary" (click)="openCreateModal()">Create department</button>
+    </div>
+    <table style="grid-template-columns: 1fr 1fr; width: 100%" class="table table-bordered">
+      <thead>
+        <tr>
+          <th class="name">Department Name</th>
+          <th class="employees">Employees</th>
+          <th class="actions">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (department of departmentTable$ | async; track department) {
+        <tr>
+          <td class="name">{{ department.departmentName }}</td>
+          <td>
+            @for (employee of department.employees; track employee;) {
+            <p>
+              {{ employee.employeeName }}
+              <br>
+              {{ employee.employeeDoc.substring(0,2) }}.{{ employee.employeeDoc.substring(2,5) }}.{{ employee.employeeDoc.substring(5,8) }}-{{ employee.employeeDoc.substring(8,9) }}
+            </p>
+            }
+          </td>
+          <td class="actions">
+            <div class="d-grid gap-2" style="width: 100%">
+              <button class="btn btn-warning btn-sm" (click)="openEditModal(department)">Edit</button>
+              <button class="btn btn-danger btn-sm" (click)="openDeleteModal(department)">Delete</button>
+              <button class="btn btn-info btn-sm" [routerLink]="['/employee', department.departmentId]">View Employees</button>
+            </div>
+          </td>
+        </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+
+  <div class="modal" tabindex="-1" [class.show]="showEditModal" [style.display]="showEditModal ? 'grid' : 'none'" (click)="closeDeleteModal()">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Edit Department</h5>
+          <button type="button" class="btn-close" (click)="closeEditModal()" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <form #editForm="ngForm">
+            <div class="mb-3">
+              <label>Name</label>
+              <input type="text" class="form-control" [(ngModel)]="editDepartment.departmentName" name="editDepartmentName">
+            </div>
+          </form>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-success" (click)="saveEditDepartment()">Save changes</button>
+          <button type="button" class="btn btn-secondary" (click)="closeEditModal()">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal fade" tabindex="-1" [class.show]="showDeleteModal" [style.display]="showDeleteModal ? 'grid' : 'none'" (keyup.esc)="closeDeleteModal()">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Confirm delete</h5>
+          <button type="button" class="btn-close" (click)="closeDeleteModal()" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p>Are you sure you want to delete the department <b>{{deleteDepartmentVar?.departmentName}}</b>?</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-danger" (click)="confirmDeleteDepartment()">Yes, delete</button>
+          <button type="button" class="btn btn-secondary" (click)="closeDeleteModal()">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" tabindex="-1" [class.show]="showCreateModal" [style.display]="showCreateModal ? 'grid' : 'none'">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <form (ngSubmit)="createDepartmentSubmit()">
+          <div class="modal-header">
+            <h5 class="modal-title">Create Department</h5>
+            <button type="button" class="btn-close" (click)="closeCreateModal()" aria-label="Close"></button>
+          </div>
+          <div class="modal-body">
+            <div class="mb-3">
+              <label for="departmentName">Name</label>
+              <input type="text" class="form-control" id="departmentName" [(ngModel)]="createDepartment.departmentName" name="departmentName" required>
+            </div>
+            <div class="mb-3">
+              <label for="departmentAcronym">Acronym</label>
+              <input type="text" class="form-control" id="departmentAcronym" [(ngModel)]="createDepartment.departmentAcronym" name="departmentAcronym" maxlength="2" required (input)="createDepartment.departmentAcronym = createDepartment.departmentAcronym.toUpperCase()">
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="submit" class="btn btn-success">Create</button>
+            <button type="button" class="btn btn-secondary" (click)="closeCreateModal()">Cancel</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
